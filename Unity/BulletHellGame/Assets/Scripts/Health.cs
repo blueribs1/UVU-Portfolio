@@ -47,10 +47,10 @@ public class Health : MonoBehaviour
         //health = xpHealth;
     }
     
-    private IEnumerator VisualIndicator(Color color)
+    private IEnumerator VisualIndicator(Color color, float seconds)
     {
         GetComponent<SpriteRenderer>().color = color;
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.3f);
         GetComponent<SpriteRenderer>().color = Color.white;
     }
 
@@ -67,7 +67,7 @@ public class Health : MonoBehaviour
             SoundEffectManager.Play("TakeDamage");
             healthBar.SetHealth(this.health);
         }
-        StartCoroutine(VisualIndicator(Color.red));
+        StartCoroutine(VisualIndicator(Color.red, .2f));
         
         
         
@@ -84,7 +84,7 @@ public class Health : MonoBehaviour
         }
         
         bool wouldBeOverMaxHealth = health + amount > MAX_HEALTH;
-        StartCoroutine(VisualIndicator(Color.green));
+        StartCoroutine(VisualIndicator(Color.green, .5f));
 
         if(wouldBeOverMaxHealth)
         {
@@ -106,7 +106,7 @@ public class Health : MonoBehaviour
         }
         else
         {
-            StartCoroutine(VisualIndicator(Color.red));
+            StartCoroutine(VisualIndicator(Color.red, .2f));
             
             OnEnemyDeath?.Invoke();
             if(player.GetComponent<Health>().health>0)
@@ -122,7 +122,6 @@ public class Health : MonoBehaviour
     }
     public void SetMaxHealth()
     {
-        Debug.Log("SetHealth works");
         MAX_HEALTH*=1.2f;
         health*=1.2f;
         Heal(MAX_HEALTH*.3f);

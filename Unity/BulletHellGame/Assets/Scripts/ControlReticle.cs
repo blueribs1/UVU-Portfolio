@@ -20,8 +20,6 @@ public class ControlReticle : MonoBehaviour
     void Update()
     {
         mousePos = mainCam.ScreenToWorldPoint(Input.mousePosition);
-
-        //Debug.Log(mousePos);
         transform.position = new Vector3(mousePos.x, mousePos.y, 1);
     }
 }

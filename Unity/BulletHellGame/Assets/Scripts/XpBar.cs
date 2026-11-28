@@ -4,15 +4,18 @@ using UnityEngine.UI;
 public class XpBar : MonoBehaviour
 {
     [SerializeField] private Text level;
+    [SerializeField] private GameObject levelUp;
     private int xpLevel = 0;
     public Slider slider;
     public Gradient gradient;
+
     //public Image fill;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        level.text = xpLevel.ToString();
+        levelUp.SetActive(false);
+        level.text = ("LV. " + xpLevel.ToString());
         slider.maxValue = 500;
     }
 
@@ -32,6 +35,6 @@ public class XpBar : MonoBehaviour
         //fill.color = gradient.Evaluate(slider.normalizedValue);
     
         xpLevel = expLevel;
-        level.text = xpLevel.ToString();
+        level.text = ("LV. " + xpLevel.ToString());
     }
 }

@@ -53,14 +53,12 @@ public class ProjectileScript : MonoBehaviour
     }
     public void SetHitLifeSpan()
     {
-        Debug.Log("SetHitLifeSpan works");
         if (hitLifeSpan<.3f){hitLifeSpan=.3f;}
         else if (hitLifeSpan<1){hitLifeSpan+=.25f;}
         else if (hitLifeSpan<6){hitLifeSpan+=.5f;}
     }
     public void SetLifeSpan()
     {
-        Debug.Log("SetLifeSpan works");
         if (lifeSpan<2.5f){lifeSpan+=.25f;}
         else if (lifeSpan<6){lifeSpan+=.5f;}
     }

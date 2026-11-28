@@ -10,7 +10,6 @@ public class PauseController : MonoBehaviour
     {
         IsGamePaused = pause;
         Cursor.visible = pause;
-        Debug.Log(pause);
         Time.timeScale = Convert.ToInt32(!pause);
     }
 }

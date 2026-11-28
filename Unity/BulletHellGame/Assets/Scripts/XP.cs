@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System;
+using UnityEngine.UI;
 
 public class XP : MonoBehaviour
 {
@@ -8,8 +9,11 @@ public class XP : MonoBehaviour
     [SerializeField] private float xp = 5;
     private float maxXp = 500f;
     private int xpLevel = 0;
+    private int levelUps = 0;
     [SerializeField] public XpBar xpBar;
     [SerializeField] public Health health;
+    [SerializeField] private GameObject levelUp;
+    [SerializeField] private GameObject levelingUp;
 
     public static Action OnLevelUp;
 
@@ -24,6 +28,19 @@ public class XP : MonoBehaviour
     }
     void Update()
     {
+        if(Input.GetKeyDown(KeyCode.X))
+        {
+            if(levelUps>=1 && levelingUp.activeInHierarchy == false)
+            {
+                levelUps-=1;
+                if(levelUps<1)
+                    {
+                        levelUp.SetActive(false);
+                    }
+                OnLevelUp?.Invoke();
+            }
+            
+        }
         if(Input.GetKeyDown(KeyCode.L))
         {
             OnLevelUp?.Invoke();
@@ -58,7 +75,15 @@ public class XP : MonoBehaviour
         xpBar.SetMaxXp(this.maxXp, this.xp);
         xpBar.SetXp(this.xpLevel, this.xp);
         
-        
-        OnLevelUp?.Invoke();
+        levelUps+=1;
+        if (levelUps>=1)
+        {
+            levelUp.SetActive(true);
+        }
+        else
+        {
+            levelUp.SetActive(false);
+        }
+        //OnLevelUp?.Invoke();
     }
 }

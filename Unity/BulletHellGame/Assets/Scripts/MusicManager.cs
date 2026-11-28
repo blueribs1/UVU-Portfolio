@@ -22,7 +22,6 @@ public class MusicManager : MonoBehaviour
         if(backgroundMusic != null)
         {
             PlayBackgroundMusic(false, backgroundMusic);
-            Debug.Log("debug1");
         }
 
         musicSlider.onValueChanged.AddListener(delegate { SetVolume(musicSlider.value); });
@@ -38,7 +37,6 @@ public class MusicManager : MonoBehaviour
         if(audioClip != null)
         {
             Instance.audioSource.clip = audioClip;
-            Debug.Log("debug4");
         }
         if(Instance.audioSource.clip != null)
         {
@@ -46,7 +44,6 @@ public class MusicManager : MonoBehaviour
             {
                 Instance.audioSource.Stop();
             }
-            Debug.Log("debug3");
             Instance.audioSource.Play();
         }
     }
