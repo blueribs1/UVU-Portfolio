@@ -9,16 +9,18 @@ public class ControlReticle : MonoBehaviour
     public Transform cursorTransform;
 
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     void Start()
     {
+        // Grabs camera and makes cursor invisble on start.
         mainCam = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
         Cursor.visible = false;
     }
 
-    // Update is called once per frame
+    
     void Update()
     {
+        // Grabs mouse position and has itself follow the mouse position
         mousePos = mainCam.ScreenToWorldPoint(Input.mousePosition);
         transform.position = new Vector3(mousePos.x, mousePos.y, 1);
     }

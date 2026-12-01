@@ -8,6 +8,7 @@ public class MusicManager : MonoBehaviour
     public AudioClip backgroundMusic;
     [SerializeField] private Slider musicSlider;
 
+    // This script was made entirely with a tutorial, I don't understand it super well, but it basically makes background music that can be paused
     private void Awake()
     {
         Instance = this;

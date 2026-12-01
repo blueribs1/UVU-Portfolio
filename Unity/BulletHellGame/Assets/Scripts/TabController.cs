@@ -3,10 +3,10 @@ using UnityEngine.UI;
 
 public class TabController : MonoBehaviour
 {
+    //when you click on a tab, go to the corresponing page, plays MenuClick sound when clicked
     public Image[] tabImages;
     public GameObject[] pages;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         ActivateTab(0);
@@ -22,11 +22,5 @@ public class TabController : MonoBehaviour
         pages[tabNo].SetActive(true);
         tabImages[tabNo].color = Color.white;
         SoundEffectManager.Play("MenuClick");
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

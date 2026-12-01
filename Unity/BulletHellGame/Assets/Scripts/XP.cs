@@ -5,29 +5,24 @@ using UnityEngine.UI;
 
 public class XP : MonoBehaviour
 {
-    //[SerializeField] private MonsterData data;
+    // variables called and assigned
     [SerializeField] private float xp = 5;
     private float maxXp = 500f;
     private int xpLevel = 0;
     private int levelUps = 0;
     [SerializeField] public XpBar xpBar;
-    [SerializeField] public Health health;
     [SerializeField] private GameObject levelUp;
     [SerializeField] private GameObject levelingUp;
 
     public static Action OnLevelUp;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //xp = data.xp;
-        //xpBar.SetMaxXp(this.maxXp);
-        //xpBar.SetXp(this.xpLevel, this.xp);
         
     }
     void Update()
     {
+        // if X is pressed, check if level up is already active, if not, invoke level up
         if(Input.GetKeyDown(KeyCode.X))
         {
             if(levelUps>=1 && levelingUp.activeInHierarchy == false)
@@ -41,22 +36,25 @@ public class XP : MonoBehaviour
             }
             
         }
+        /*
         if(Input.GetKeyDown(KeyCode.L))
         {
             OnLevelUp?.Invoke();
         }
+        */
     }
     public void Xp(float amount)
     {
+        // add xp and check if it goes over max xp, if so, level up, then set xp on xpbar
         xp+=amount;
-        //xpBar.SetXp(this.xp);
         if(xp>=maxXp)
         {
-            //Debug.Log(GetComponent<Health>().xpHealth);
             LevelUp();
         }
         xpBar.SetXp(this.xpLevel, this.xp);
     }
+    
+    // add level to level up counter then increase maxxp based on how high level is
     private void LevelUp()
     {
         xpLevel++;
@@ -75,6 +73,7 @@ public class XP : MonoBehaviour
         xpBar.SetMaxXp(this.maxXp, this.xp);
         xpBar.SetXp(this.xpLevel, this.xp);
         
+        // add to number of level ups so that player can level up when they want
         levelUps+=1;
         if (levelUps>=1)
         {
@@ -84,6 +83,5 @@ public class XP : MonoBehaviour
         {
             levelUp.SetActive(false);
         }
-        //OnLevelUp?.Invoke();
     }
 }

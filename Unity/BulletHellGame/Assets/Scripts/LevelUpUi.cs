@@ -4,26 +4,30 @@ using UnityEngine.UI;
 
 public class LevelUpUi : MonoBehaviour
 {
+    // arrays are called
     int[] upgrades = new int[3];
     string[] output = new string[3];
     int[] output2 = new int[3];
+    // button text is set
     [SerializeField] private Text levelUp1;
     [SerializeField] private Text levelUp2;
     [SerializeField] private Text levelUp3;
 
-
+    // scripts for upgrades are grabbed
     [SerializeField] public ProjectileScript projectileScript;
     [SerializeField] public Shoot shoot;
     [SerializeField] public PlayerMovement playerMovement;
     [SerializeField] public Health health;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     void Start()
     {
+        // add this to XP script and then set this script to inactive
         XP.OnLevelUp += ActivateGameObject;
         this.gameObject.SetActive(false);  
     }
 
+    // Upon click level up button activate the corresponding upgrade then turn off level up and unpause
     public void LevelUp1()
     {
         Upgrade(upgrades[0]);
@@ -45,16 +49,18 @@ public class LevelUpUi : MonoBehaviour
 
     private void ActivateGameObject()
     {
+        // turn object on and play level up sound
         this.gameObject.SetActive(true);
         PauseController.SetPause(true);
-        //MusicManager.PauseBackgroundMusic();
         SoundEffectManager.Play("LevelUp");
         
+        // get random number for each upgrade spot
         for (int i = 0; i<3; i++)
         {
             upgrades[i] = Random.Range(1,9);
         }
         
+        // use random number to get a upgrade to put in button name before button is pressed
         for (int i = 0; i<3; i++) 
         {
             switch(upgrades[i])
@@ -97,13 +103,11 @@ public class LevelUpUi : MonoBehaviour
                     break;
             }
         }
-
+        
+        // finishes putting text in buttons
         levelUp1.text = output[0];
-        //levelUp1.fontSize = output2[0];
         levelUp2.text = output[1];
-        //levelUp2.fontSize = output2[1];
         levelUp3.text = output[2];
-        //levelUp3.fontSize = output2[2];
     }
 
     private void OnDestroy()
@@ -113,6 +117,7 @@ public class LevelUpUi : MonoBehaviour
 
     private void Upgrade(int upgradeType)
     {
+        //applies upgrade after button is pressed, sending upgrade to the appropiate script
         switch(upgradeType)
         {
             case 1: //damage up
@@ -142,11 +147,5 @@ public class LevelUpUi : MonoBehaviour
             default:
                 break;
         }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
