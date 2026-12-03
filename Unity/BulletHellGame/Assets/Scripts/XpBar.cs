@@ -7,32 +7,25 @@ public class XpBar : MonoBehaviour
     [SerializeField] private GameObject levelUp;
     private int xpLevel = 0;
     public Slider slider;
-    public Gradient gradient;
 
-    //public Image fill;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // sets level up game object to inactive then changes text to the xp level, max xp for first level is 500
     void Start()
     {
         levelUp.SetActive(false);
         level.text = ("LV. " + xpLevel.ToString());
         slider.maxValue = 500;
     }
-
+    // is called elsewhere, sets min and max xp for xp bar
     public void SetMaxXp(float maxXp, float minXp)
     {
         slider.maxValue = maxXp;
         slider.minValue = minXp;
-
-        //fill.color = gradient.Evaluate(1f);
-
     }
-
+    // sets current xp and sets the xp level to be correct
     public void SetXp(int expLevel, float exp)
     {
         slider.value = exp;
-        
-        //fill.color = gradient.Evaluate(slider.normalizedValue);
     
         xpLevel = expLevel;
         level.text = ("LV. " + xpLevel.ToString());

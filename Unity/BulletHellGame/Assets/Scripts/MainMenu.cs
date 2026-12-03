@@ -3,13 +3,13 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Make cursor visible and time pass so that the npcs move
     void Start()
     {
         Cursor.visible = true;
         Time.timeScale = 1;
     }
-
+    // Unpauses game, pauses main menu music, makes cursor dissapear and loads mainscene
     public void StartGameButton()
     {
         PauseController.SetPause(false);    
@@ -17,7 +17,7 @@ public class MainMenu : MonoBehaviour
         Cursor.visible = false;
         SceneManager.LoadScene("MainScene");
     }
-
+    // Closes game, doesnt work in editor
     public void ExitGameButton()
     {
         Application.Quit();

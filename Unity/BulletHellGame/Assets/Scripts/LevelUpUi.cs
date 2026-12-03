@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Linq;
 
 
 public class LevelUpUi : MonoBehaviour
@@ -54,10 +55,15 @@ public class LevelUpUi : MonoBehaviour
         PauseController.SetPause(true);
         SoundEffectManager.Play("LevelUp");
         
-        // get random number for each upgrade spot
+        // get random number for each upgrade spot, makes sure numbers are unique
         for (int i = 0; i<3; i++)
         {
-            upgrades[i] = Random.Range(1,9);
+            int randomNumb = Random.Range(1,9);
+            while(upgrades.Contains(randomNumb))
+            {
+                randomNumb = Random.Range(1,9);
+            }
+            upgrades[i] = randomNumb;
         }
         
         // use random number to get a upgrade to put in button name before button is pressed
@@ -70,11 +76,11 @@ public class LevelUpUi : MonoBehaviour
                     output2[i] = 90;
                     break;
                 case 2:
-                    output[i] = "Projectile  speed";
+                    output[i] = "Projectile  Speed";
                     output2[i] = 90;
                     break;
                 case 3:
-                    output[i] = "Movement  speed";
+                    output[i] = "Movement  Speed";
                     output2[i] = 90;
                     break;
                 case 4:
@@ -90,11 +96,11 @@ public class LevelUpUi : MonoBehaviour
                     output2[i] = 90;
                     break;
                 case 7:
-                    output[i] = "Projectile  Lifespan";
+                    output[i] = "Projectile  Range";
                     output2[i] = 90;
                     break;
                 case 8:
-                    output[i] = "Projectile  Increase  size,  lower  speed";
+                    output[i] = "Projectile  Increase  size,  Lower  speed";
                     output2[i] = 62;
                     break;
                 default:
@@ -138,7 +144,7 @@ public class LevelUpUi : MonoBehaviour
             case 6: // Piercing
                 projectileScript.SetHitLifeSpan();
                 break;
-            case 7: // Lifespan
+            case 7: // Range
                 projectileScript.SetLifeSpan();
                 break;
             case 8: // Size and lower speed

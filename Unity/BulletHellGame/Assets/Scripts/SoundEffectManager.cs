@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class SoundEffectManager : MonoBehaviour
+public class SoundEffectManager : MonoBehaviour // followed a tutorial for this script as well, it lets you manage the sound effects volume and stuff
 {
     private static SoundEffectManager Instance;
 

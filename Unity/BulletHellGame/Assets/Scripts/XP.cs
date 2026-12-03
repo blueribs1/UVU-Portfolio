@@ -13,19 +13,20 @@ public class XP : MonoBehaviour
     [SerializeField] public XpBar xpBar;
     [SerializeField] private GameObject levelUp;
     [SerializeField] private GameObject levelingUp;
+    private GameObject player;
 
     public static Action OnLevelUp;
 
     void Start()
     {
-        
+         player = GameObject.FindGameObjectWithTag("Player");
     }
     void Update()
     {
-        // if X is pressed, check if level up is already active, if not, invoke level up
+        // if X is pressed, check if level up is already active, and if enough level ups are available and check if the game is unpaused, if not, invoke level up
         if(Input.GetKeyDown(KeyCode.X))
         {
-            if(levelUps>=1 && levelingUp.activeInHierarchy == false)
+            if(levelUps>=1 && levelingUp.activeInHierarchy == false && Time.time!=0)
             {
                 levelUps-=1;
                 if(levelUps<1)
@@ -58,11 +59,15 @@ public class XP : MonoBehaviour
     private void LevelUp()
     {
         xpLevel++;
-        if (xp<=10000)
+        if (xp<=5500)
         {
             maxXp*=1.5f;
         }
-        else if (xp<300000)
+        else if (xp<10000)
+        {
+            maxXp+=1500;
+        }
+        else if (xp<60000)
         {
             maxXp+=6000;
         }

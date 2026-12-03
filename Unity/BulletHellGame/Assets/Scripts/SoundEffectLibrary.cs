@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SoundEffectLibrary : MonoBehaviour
+public class SoundEffectLibrary : MonoBehaviour // made using a tutorial, idk how it works, but it somehow creates a dictionary of sound effects
 {
     [SerializeField] private SoundEffectGroup[] soundEffectGroups;
     private Dictionary<string, List<AudioClip>> soundDictionary;

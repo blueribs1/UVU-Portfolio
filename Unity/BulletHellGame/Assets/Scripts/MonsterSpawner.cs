@@ -4,6 +4,7 @@ using System.Collections;
 
 public class MonsterSpawner : MonoBehaviour
 {
+    // Call variables
     [SerializeField] private GameObject swarmerPrefab;
     [SerializeField] private GameObject bigSwarmerPrefab;
     [SerializeField] private float swarmerInterval = 3.5f;
@@ -11,45 +12,48 @@ public class MonsterSpawner : MonoBehaviour
     private float enemyX;
     private float enemyY;
     private GameObject player;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
+    // Start both coroutines
     void Start()
     {
-        //spawner = GameObject.FindGameObjectWithTag("Spawner");
         StartCoroutine(spawnEnemy(swarmerInterval, swarmerPrefab));
         StartCoroutine(spawnEnemy(bigSwarmerInterval, bigSwarmerPrefab));
-        
     }
 
     private IEnumerator spawnEnemy(float interval, GameObject enemy)
     {
+        // grab player location then grab random location for enemy
         player = GameObject.FindGameObjectWithTag("Player");
         
         enemyX = Random.Range(-29f, 17f);
         enemyY = Random.Range(-16f, 14f);
         
-        if (Mathf.Abs(enemyX-player.transform.position.x)>5 && Mathf.Abs(enemyY-player.transform.position.y)>5)
+        //if the absolote value of the distance between the player is more than 8 on either axis, enemy can spawn
+        if (Mathf.Abs(enemyX-player.transform.position.x)>8 || Mathf.Abs(enemyY-player.transform.position.y)>8)
         {
+            // increases enemy spawn speed throughout the game
             if (interval>3)
             {
                 interval-=.07f;
             }
-            else if (interval>.07)
+            else if (interval>1)
             {
                 interval*=.99f;
             }
+            else if (interval>.07)
+            {
+                interval*=.998f;
+            }
+
+            // spawn on the random location then wait for the spawn interval before spawning a new one
             Vector3 spawnPos = transform.position + new Vector3(enemyX, enemyY, 0);
-            //spawnPos.Set(transform.position.x+Random.Range(-9f, 9f),transform.position.y+Random.Range(-9f, 9f), transform.position.z);
             GameObject newEnemy = Instantiate(enemy, spawnPos, Quaternion.identity);
             yield return new WaitForSeconds(interval);
             StartCoroutine(spawnEnemy(interval, enemy));
         }
-        else
+        else // if is too close to the player, then try to spawn in a new spot
         {
             StartCoroutine(spawnEnemy(interval, enemy));
         }
-    }
-    void Update()
-    {
-        
     }
 }
