@@ -40,9 +40,9 @@ public class MonsterSpawner : MonoBehaviour
             {
                 interval*=.99f;
             }
-            else if (interval>.07)
+            else if (interval>.03)
             {
-                interval*=.998f;
+                interval*=.9965f;
             }
 
             // spawn on the random location then wait for the spawn interval before spawning a new one

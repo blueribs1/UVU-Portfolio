@@ -43,6 +43,7 @@ public class SoundEffectManager : MonoBehaviour // followed a tutorial for this 
     public static void SetVolume(float volume)
     {
         audioSource.volume = volume;
+        Debug.Log("volume test");
     }
 
     public void OnValueChanged()

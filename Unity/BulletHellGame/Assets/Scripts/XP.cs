@@ -37,12 +37,12 @@ public class XP : MonoBehaviour
             }
             
         }
-        /*
+        
         if(Input.GetKeyDown(KeyCode.L))
         {
             OnLevelUp?.Invoke();
         }
-        */
+        
     }
     public void Xp(float amount)
     {
